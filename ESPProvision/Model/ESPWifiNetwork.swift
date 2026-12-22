@@ -45,6 +45,9 @@ import SwiftProtobuf
     public var auth: Espressif_WifiAuthMode = .open
     /// Nativescript readable auth
     @objc public var auth_ns:Espressif_WifiAuthMode_NS = .open
+    /// The authorisation mode as the device sent it. `auth_ns` reads every type it does not know
+    /// (6 = WPA3, 7 = WPA2/WPA3, …) as open; this keeps the number.
+    @objc public var authRaw: Int { return auth.rawValue }
     /// Contains uncategorized additional info of wireless network.
     public var unknownFields = SwiftProtobuf.UnknownStorage()
     
